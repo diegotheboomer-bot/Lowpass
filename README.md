@@ -1,6 +1,6 @@
 # LOWPASS
 
-A daily calibration game. Name something whose real number fits between the terrain and the radar, then watch your aircraft fly to it. The closer you cut it, the more you score.
+A daily calibration game. Name something whose real number fits between the mountains and the radar, then watch your aircraft fly to it. The closer you cut it, the more you score.
 
 Open `index.html` in a browser. Everything is in that one file: no build step, no external requests.
 
@@ -13,11 +13,11 @@ Open `index.html` in a browser. Everything is in that one file: no build step, n
 
 | Result | Where | Points |
 | --- | --- | --- |
-| Cruise (CRZ) | Middle 60% | 100 |
-| Close call (CLS) | Outer 20% | 300 |
-| Razor (RZR) | Outer 5% | 700 |
-| Ghost (GST) | No database entry is closer to that edge | 1,500 |
-| Splashed (SAM), Impact (CFIT) | Outside the corridor | 0 |
+| Cruise | Middle 60% | 100 |
+| Close call | Outer 20% | 300 |
+| Razor | Outer 5% | 700 |
+| Ghost | No database entry is closer to that edge | 1,500 |
+| Shot down or crashed | Outside the range | 0 |
 
 Finishing a daily mission without a loss adds 500.
 
@@ -35,4 +35,4 @@ Edit the `DB` array in `index.html` to change entries. Doing so also changes the
 
 ## Fonts
 
-Saira Stencil One, Barlow Condensed, B612 and JetBrains Mono, embedded under the SIL Open Font License.
+Saira Stencil One, Barlow Condensed, Barlow and JetBrains Mono, embedded under the SIL Open Font License.
