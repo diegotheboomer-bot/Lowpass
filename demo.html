@@ -115973,12 +115973,11 @@ const S=Object.assign({cr:0,own:['p51'],on:'p51',flares:0,mute:0,best:0,flown:0,
  const M={cessna:'p51',rally:'f86',shuttle:'f47'},m=k=>M[k]||(CRAFT[k]?k:'p51');S.own=[...new Set(['p51',...S.own.map(m)])];S.on=m(S.on);if(S.daily)S.daily.v=m(S.daily.v);
  /* flares are standard on every aircraft now, so refund anyone who bought them */
  if(S.flares){S.cr+=2500;S.flares=0}}
-S.own=ORDER_D();if(!S.flown){S.on='f16';S.flown=1}if(TEST==='shop')Object.assign(S,{own:['p51'],on:'p51',cr:999999});
+S.own=Object.keys(CRAFT);if(!S.flown){S.on='f16';S.flown=1}if(TEST==='shop')Object.assign(S,{own:['p51'],on:'p51',cr:999999});
 const save=()=>{try{localStorage.setItem(SAVE,JSON.stringify(S))}catch{}};
 const T=()=>CRAFT[S.on],num=n=>Math.round(n).toLocaleString('en-US');
 const rng=str=>{let h=1779033703^str.length;for(let i=0;i<str.length;i++){h=Math.imul(h^str.charCodeAt(i),3432918353);h=h<<13|h>>>19}return()=>{h|=0;h=h+0x6D2B79F5|0;let t=Math.imul(h^h>>>15,1|h);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}};
 const today=()=>{const d=new Date();return[d.getFullYear(),d.getMonth(),d.getDate()]};
-function ORDER_D(){return['p51','spit','b17','me262','f86','mig15','f104','f4','mig21','f16','f18','f15','f14','su27','a10','ah64','uh60','uh1','mi24','f35','f22','f47']}
 const dayKey=()=>{const[y,m,d]=today();return`${y}-${m+1}-${d}`};
 
 /* ───────── Questions. The edges are always the goal: 1,000 at an edge, then 800, 600, 400 and 200 spread evenly inwards ───────── */
@@ -116773,21 +116772,21 @@ function note(t,c){const e=$('nt');e.textContent=t;e.style.color=c||'';RN.nt=now
 function pop(t,X,Y,c){const e=document.createElement('b');e.className='pop';e.textContent=t;e.style.color=c;e.style.left=Math.max(50,Math.min(W-60,X))+'px';e.style.top=Math.max(HT+26,Math.min(HB-16,Y))+'px';$('stage').append(e);setTimeout(()=>e.remove(),950)}
 const shout=(a,b,c)=>HB-HT>230?call(a,b,c):pop(a,W*.42,HT+30,c);
 function rival(o){const y=+T().year,I=RIVAL[S.on]||[y<1946?'me262':'mig21'],f={id:I[foeN++%I.length],x:W+80,h:[.2,.8,.5][foeN%3],t:0,a:0,ph:Math.random()*6,s:J.s*.8,st:'in',late:1e9,...o};foes.push(f);return f}
-function fire(first){
- if(still){if(first){G.hx=1;gotLife({x:J.x,y:J.y})}return}
+function fire(){
+ if(still)return;
  if(RN.boss){shots.push({m:1,x:J.x+12*J.s,y:J.y+9*J.s,vx:60,vy:RN.all%2?70:-70,tgt:RN.boss,l:2.200});fx.away();return}
- let f=foes.filter(f=>f.st==='in'&&!f.kill&&f.x<W+20).sort((a,b)=>a.x-b.x)[0]||rival({x:W-30});f.kill=1;f.late=0;f.t=1090;if(first){G.hx=1;f.life=1}}
+ let f=foes.filter(f=>f.st==='in'&&!f.kill&&f.x<W+20).sort((a,b)=>a.x-b.x)[0]||rival({x:W-30});f.kill=1;f.late=0;f.t=1090}
 const shake=n=>{if(!still)$('stage').animate([{transform:'none'},{transform:`translate(${-n}px,${n*.6}px)`},{transform:`translate(${n}px,${-n*.5}px)`},{transform:'none'}],{duration:220})};
 const kill0=kill;kill=f=>{if(!f.boss)return kill0(f);if(f.hit)return;puffAt(cam+f.x+rnd(-40,40)*f.s,f.y+rnd(-8,8)*f.s,1);fx.boom(.3);shake(5);if(--f.hp2>0)return;f.st='down';f.hit=1;f.vy=-10;for(let i=0;i<5;i++)setTimeout(()=>{if(!foes.includes(f))return;blast(cam+f.x+rnd(-60,60)*f.s,f.y+rnd(-14,14)*f.s,f.s*.7);fx.boom(.6)},i*230)};
 function answer(){
  if(RN.end||RN.wait>900)return;const q=$('q'),r=match(RN.P[RN.st],q.value,RN.used);if(!r)return;
  if(typeof r==='string'){note(r,'var(--bad)');q.classList.remove('no');void q.offsetWidth;q.classList.add('no');q.select();fx.tick();return}
  const n=r[0],fast=RN.sp>0;RN.used.add(n);RN.said.push(n);q.value='';RN.wait=0;call();
- if(fast&&RN.all)RN.lv=Math.min(5,RN.lv+1);RN.best=Math.max(RN.best,RN.lv);const p=RN.lv*10*Math.round(5+5*Math.max(0,Math.min(1,RN.sp/WAIT))),first=!RN.all;RN.all++;RN.hits++;RN.pts+=p;RN.log[RN.st]=(RN.log[RN.st]||0)+1;RN.sp=WAIT;
+ if(fast&&RN.all)RN.lv=Math.min(5,RN.lv+1);RN.best=Math.max(RN.best,RN.lv);const p=RN.lv*10*Math.round(5+5*Math.max(0,Math.min(1,RN.sp/WAIT)));RN.all++;RN.hits++;RN.pts+=p;RN.log[RN.st]=(RN.log[RN.st]||0)+1;RN.sp=WAIT;
  G.tl=Math.min(FULL,G.tl+3);if(RN.lock&&!RN.lock.out)dodge();
  note(n,'#fff');pop('+'+num(p),W*.62,(HT+HB)/2-30,RN.lv>2?'#ffc83d':'#fff');fx.good(Math.min(3,RN.lv-1));engine(.25+RN.lv*.13);
  if(RN.lv===3&&!RN.b3){RN.b3=1;barrier();pop('SPEED X3',J.x+(HB-HT>230?40:0),J.y-70,'#9fe3ff')}if(RN.lv===5&&!RN.b5){RN.b5=1;boomT=-9e9;barrier();RN.roll=0;pop('TOP SPEED',J.x+(HB-HT>230?40:0),J.y-70,'#ffc83d')}
- fire(first);left();bar();
+ fire();left();bar();
  if(RN.hits>=NEED[RN.st]){if(RN.st===3)return finish('win');clearStage()}
 }
 function clearStage(){RN.st++;RN.used.clear();G.tl=Math.min(FULL,G.tl+6);RN.sp=WAIT+2.500;RN.roll=0;fx.second();stage();
@@ -116829,7 +116828,6 @@ const dial=clock30;clock30=()=>{if(G.mode!=='run'){return}if(!RN)return;const g=
  for(let i=0;i<30;i++){const a=-1.571+(i+.5)/30*6.283;g.fillStyle=i<G.tl?col:'#2b355c';for(const r of[21.500,22.500])g.fillRect(c+Math.cos(a)*r-1|0,c+Math.sin(a)*r-1|0,2,2)}};
 const bar0=bar;bar=()=>{if(!runOn())return bar0();for(const e of['score','logo','lives','steps'])$(e).hidden=false;$('app').classList.add('play');const sh=Math.max(0,RN.lives);$('lives').innerHTML=Array.from({length:Math.max(1,sh)},(_,i)=>heart(i<sh)).join('');$('lives').setAttribute('aria-label',sh+(sh===1?' life left':' lives left'));$('score').textContent=num(RN.pts);
  $('steps').setAttribute('aria-label',`Question ${RN.st+1} of 4`);$('steps').innerHTML=NEED.map((k,i)=>`<span class="${i<RN.st||i===RN.st&&RN.hits>=k?'d':i===RN.st?'n':''}">${i<RN.st?'Clear':i===RN.st?`${RN.hits}/${k}`:i===3?'Boss':i+1}</span>`).join('')};
-const life0=gotLife;gotLife=f=>{if(!runOn())return life0(f);if(!G.hx)return;G.hx=0;RN.lives++;fx.life();if(still){bar();return}heartFx={x:f.x,y:f.y,t:0};pop('EXTRA LIFE',f.x-30,f.y-50,'#ffc83d')};
 const home0=home;home=()=>{RN=null;foes=[];shots=[];$('lk').hidden=true;home0();$('bDaily').textContent='Start flight';$('bDaily').className='go';$('stat').textContent=`Name as many as you can. Every hit adds fuel. Answer fast for up to x5 points, but go quiet and a missile locks on.${S.hi?` Best ${num(S.hi)}.`:''}`;$('goal').hidden=true};
 const draw0=draw;draw=dt=>{draw0(dt);if(runOn()){hunt(dt)}};
 const move0=move;move=dt=>{if(runOn())tick(dt);move0(dt)};
