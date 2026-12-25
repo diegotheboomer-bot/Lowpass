@@ -10,7 +10,7 @@ Five questions, seeded from the local date, the same for everyone. The fifth pay
 
 ## Questions
 
-Twelve subjects: films, video games, TV shows, famous people, companies, historical events, footballers, landmarks, mountains, elements, and countries by population or by area. A day uses five different ones, and normally five different styles:
+Nine subjects: films, video games, TV shows, famous people, companies, historical events, footballers, landmarks, and countries by population. A day uses five different ones: three from films, TV, games, people and countries, and two from the rest. It normally has five different styles:
 
 - a plain range or limit
 - a decade or century
@@ -35,7 +35,11 @@ Finishing a daily mission without losing a life adds 500. Points are also paid a
 
 ## Aircraft
 
-37, from the 1934 Martin B-10 to the F-47, priced from 800 LP to 100,000 LP for the SR-71. Locked ones show as silhouettes. They change looks, sounds and escapes only, never the odds. Threats follow the era: flak for the oldest, a boosted 1960s missile, a corkscrewing short-range one, then a fast pair. Airliners meet storms instead. The F-47's real shape is not public, so its drawing is a guess.
+37, from the 1934 Martin B-10 to the F-47, priced from 800 LP to 100,000 LP for the SR-71. Locked ones show as silhouettes. They change looks, sounds and escapes only, never the odds. Threats follow the era: flak for the oldest, a boosted 1960s missile, a corkscrewing short-range one, then a fast pair. Airliners meet storms instead.
+
+While a question is up, the ground goes by at a pace set by the aircraft's real top speed. Fighters and gunships meet rivals, airliners and transports get an escort, and the SR-71, U-2 and X-15 are chased by a missile that cannot keep up. This is scenery and never touches the score or lives; it is off when the device asks for reduced motion.
+
+The F-47's real shape is not public, so its drawing is a guess.
 
 ## Leaderboard
 
@@ -45,7 +49,7 @@ The shared daily board needs the storage of the hosted Claude artifact. Opened a
 
 - Populations: World Bank, 2025 (Taiwan and Vatican City: Wikidata)
 - Films, structures and events: Wikidata, with headline entries checked against Wikipedia. Films count from their first release anywhere.
-- People, games, shows, companies, mountains, elements, country areas and groups: Wikidata, December 2026. The headline entries were picked from the best known and reviewed by hand; the longer lists are as Wikidata has them.
+- People, games, shows, companies and groups: Wikidata, December 2026. The headline entries were picked from the best known and reviewed by hand; the longer lists are as Wikidata has them.
 - International goals: Wikipedia, December 2026 (Zico: RSSSF)
 
 The `tags-*` lists hold the groups. The `DB` array holds the headline entries the questions are built from. The `more-*` lists widen which typed answers are accepted. Changing `DB` changes the daily missions, so avoid it mid-day.
