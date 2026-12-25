@@ -115977,7 +115977,6 @@ const T=()=>CRAFT[S.on],num=n=>Math.round(n).toLocaleString('en-US');
 const rng=str=>{let h=1779033703^str.length;for(let i=0;i<str.length;i++){h=Math.imul(h^str.charCodeAt(i),3432918353);h=h<<13|h>>>19}return()=>{h|=0;h=h+0x6D2B79F5|0;let t=Math.imul(h^h>>>15,1|h);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}};
 const today=()=>{const d=new Date();return[d.getFullYear(),d.getMonth(),d.getDate()]};
 const dayKey=()=>{const[y,m,d]=today();return`${y}-${m+1}-${d}`};
-const mission=()=>{const[y,m,d]=today();return Math.round((Date.UTC(y,m,d)-Date.UTC(2026,11,23))/864e5)+1};
 
 /* ───────── Questions. The edges are always the goal: 1,000 at an edge, then 800, 600, 400 and 200 spread evenly inwards ───────── */
 const PTS=[1000,800,600,400,200],SPREAD=[0,.18,.4,.65];
@@ -116006,9 +116005,13 @@ const starts=(c,n,l)=>{const w=norm(n).split(' ');return(c.sur?w:[w[0]]).some(q=
 const off=(L,v)=>{const f=q=>lg(L.cat,q);return L.k==='under'?f(L.hi)-f(v):L.k==='over'?f(v)-f(L.lo):Math.min(f(L.hi)-f(v),f(v)-f(L.lo))};
 const fits=(L,i)=>(!L.letter||starts(L.cat,i[0],L.letter))&&(!L.tag||L.tag.s.has(L.cat.ix.all.indexOf(i)));
 const pool=L=>{const c=L.cat,{all}=index(c),a=L.tag?[...L.tag.s].map(i=>all[i]):L.letter?all.slice(0,6000).filter(i=>starts(c,i[0],L.letter)):c.id==='pop'?all:c.items;return a.filter(i=>!out(L,i[1]))};
+/* how far off each well known answer is, nearest first */
+const near=L=>L.nr??=index(L.cat).all.filter(i=>i.ref&&fits(L,i)&&!out(L,i[1])).map(i=>off(L,i[1])).sort((a,b)=>a-b),SHARE=[0,.12,.28,.5];
+const closer=(L,v)=>near(L).filter(q=>q<off(L,v)-EPS).length;
+/* each step is a fair share of the range or of the well known answers, whichever is kinder. So an answer few could beat scores well even when its number looks far off */
 function steps(L){/* the best answers that exist always score, however few there are near the edge */
  const yr=!L.letter&&!L.tag&&(CAT[L.cat.id].yr||CAT[L.cat.id].int),D=yr?[Math.min(...pool(L).map(i=>off(L,i[1])),L.far),0,0,0]:[...new Set(pool(L).map(i=>+off(L,i[1]).toFixed(9)))].sort((a,b)=>a-b),d=[];
- for(let i=0;i<4;i++){const u=SPREAD[i]*L.far;d[i]=Math.max(D[i]??0,L.cat.log||L.cat.id==='height'?u:Math.round(u));if(i&&d[i]<=d[i-1])d[i]=yr?d[i-1]+1:d[i-1]+(d[i-1]*.3||.01)}return d}
+ for(let i=0;i<4;i++){const u=SPREAD[i]*L.far;d[i]=Math.max(D[i]??0,L.cat.log||L.cat.id==='height'?u:Math.round(u));if(i)d[i]=Math.max(d[i],near(L)[Math.min(near(L).length-1,Math.max(i,Math.floor(SHARE[i]*near(L).length)))]??0);if(i&&d[i]<=d[i-1])d[i]=yr?d[i-1]+1:d[i-1]+(d[i-1]*.3||.01)}return d}
 const tier=(L,v)=>{const o=off(L,v),k=L.d.findIndex(q=>o<=q+EPS);return k<0?4:k};
 const grade=(L,v)=>{const o=out(L,v);return o>0?'SPLASHED':o<0?'IMPACT':'T'+tier(L,v)};
 /* height in the sky: five equal bands stepping away from the edge */
@@ -116053,11 +116056,13 @@ function make(c,k,r,w,nx){
 const clue=(c,r)=>{const n=c.clue[Math.floor(r()*c.clue.length)];return c.items.find(i=>i[0]===n)};
 /* every day: three everyday subjects and two others, in five styles. One clue, one group, one decade or century, one first letter and one plain */
 const EASY=['films','tv','games','people','pop'];
-/* from 26 December 2026: fifteen subjects, dealt like cards. Every subject comes up once in three days, three everyday ones and two others a day,
+/* The daily missions start on this day, as 'YYYY-MM-DD'. Empty means not yet: the game then serves practice missions only, from another shuffle, so nothing is given away */
+const LIVE='';let SALT='';
+/* fifteen subjects, dealt like cards. Every subject comes up once in three days, three everyday ones and two others a day,
    never in the same style as last time, and wider ranges */
-const NEW=Date.UTC(2026,11,26),DAY=['films','tv','games','people','pop','song','run','eps','album'],ALSO=['hist','height','company','book','band','life'],APART=[['films','run'],['tv','eps'],['song','album','band'],['pop','height']];
+const NEW=Date.parse(LIVE||'2026-12-26'),DAY=['films','tv','games','people','pop','song','run','eps','album'],ALSO=['hist','height','company','book','band','life'],APART=[['films','run'],['tv','eps'],['song','album','band'],['pop','height']];
 const deals=[];
-function deal(b){for(let i=deals.length;i<=b;i++){const r=rng('lowpass-deal-'+i),prev=deals[i-1],last=prev?prev[2].map(x=>x[0]):[],was={};prev?.flat().forEach(([c,k])=>was[c]=k);let D;
+function deal(b){for(let i=deals.length;i<=b;i++){const r=rng(SALT+'lowpass-deal-'+i),prev=deals[i-1],last=prev?prev[2].map(x=>x[0]):[],was={};prev?.flat().forEach(([c,k])=>was[c]=k);let D;
   for(let t=0;t<4000;t++){const A=shuffle(DAY,r),B=shuffle(ALSO,r);D=[0,1,2].map(d=>[...A.slice(d*3,d*3+3),...B.slice(d*2,d*2+2)]);if(D.every(d=>APART.every(p=>p.filter(c=>d.includes(c)).length<2))&&!(t<3000&&D[0].some(c=>last.includes(c))))break}
   deals.push(D.map(d=>{let K,C;const o=d.map(id=>DB.find(c=>c.id===id));for(let t=0;t<900;t++){C=shuffle(o,r);K=shuffle(['between',r()<.5?'under':'over',r()<.4?'match':'letter',r()<.55?'era':'between',r()<.5?'tag':'title'],r);if(C.every((c,i)=>can(c,K[i])&&(K[i]!=='tag'||easyTags(c).length)&&(t>600||was[c.id]!==K[i])))break}return C.map((c,i)=>[c.id,K[i]])}))}return deals[b]}
 /* well known answers a question has */
@@ -116066,9 +116071,9 @@ const known=(c,L)=>index(c).all.filter(i=>i.ref&&fits(L,i)&&!out(L,i[1])).length
 const asked={};
 function ask(id,b){const m=asked[id+b];if(m)return m;const run=b-b%10,had=[];for(let j=run;j<b;j++)had.push(ask(id,j).q);
  const c=DB.find(c=>c.id===id),k=deal(b).flat().find(x=>x[0]===id)[1],w0=(b*.618034+rng(id+k)())%1;let L;
- for(let t=0;t<24;t++){const z=rng(`lowpass11-${b}/${id}/${t}`);let u=0;/* the first draw walks evenly along the choices */L=make(c,k,()=>u++||t?z():w0,1,1);if(known(c,L)>4-t/8&&!had.includes(L.q))break}return asked[id+b]=L}
+ for(let t=0;t<24;t++){const z=rng(SALT+`lowpass11-${b}/${id}/${t}`);let u=0;/* the first draw walks evenly along the choices */L=make(c,k,()=>u++||t?z():w0,1,1);if(known(c,L)>4-t/8&&!had.includes(L.q))break}return asked[id+b]=L}
 function newLegs(n){const b=Math.floor(n/3);return deal(b)[n%3].map(([id])=>()=>({...ask(id,b)}))}
-function dailyLegs(key){const p=key.split('-').map(parseFloat),n=Math.round((Date.UTC(p[0],p[1]-1,parseInt(p[2]))-NEW)/864e5);if(n>=0||key.length>11)return newLegs(key.length>11?Math.floor(rng(key)()*240):n);const r=rng('lowpass10-'+key);let C,K;for(let t=0;t<800;t++){const E=shuffle(DB.filter(c=>EASY.includes(c.id)),r),R=shuffle(DB.filter(c=>!EASY.includes(c.id)&&!c.nw),r);C=shuffle([...E.slice(0,3),...R.slice(0,2)],r);K=shuffle(['match','tag','era','letter',['between','under','over'][Math.floor(r()*3)]],r);if(C.every((c,i)=>can(c,K[i])))break}return C.map((c,i)=>()=>make(c,K[i],rng(key+'/'+i),1))}
+const dayNo=key=>{const[y,m,d]=key.split('-').map(Number);return Math.round((Date.UTC(y,m-1,d)-NEW)/864e5)},dailyLegs=key=>newLegs(dayNo(key));
 /* the best answer to show afterwards: a well-known one if it ties */
 function best(L){const f=a=>a.reduce((b,i)=>!b||off(L,i[1])<off(L,b[1])-EPS?i:b,null),h=L.tag?null:f(L.cat.items.filter(i=>!out(L,i[1])&&(!L.letter||starts(L.cat,i[0],L.letter))));if(h&&tier(L,h[1])===0)return h;return f(L.letter||L.tag?pool(L):index(L.cat).all.filter(i=>!out(L,i[1])).slice(0,4000))||h}
 
@@ -116568,9 +116573,9 @@ function slide(g){G.gone=g;$('con').classList.toggle('gone',!!g);size()}
 const cardOn=o=>{$('card').classList.toggle('up',!o);G.card=o;size()};
 function home(){
  engine(0);clearTimeout(G.go);Object.assign(G,{mode:'home',L:null,fl:null,n:0,ica:0,climb:0,wait:0,boost:0});respawn();call();$('home').classList.remove('off');for(const w of['ceil','floor','tape'])$(w).classList.add('out');cardOn(0);$('con').classList.remove('mini');$('homeCon').hidden=false;$('play').hidden=true;slide(0);goSky('gold');goLand('alps');
- const d=S.daily?.key===dayKey()?S.daily:null,f=d&&over(d);$('bDaily').textContent=f?TEST?'Play again':'See results':d?.legs.length?'Continue':'Play today';
- $('bDaily').className=f?'alt':'go';
- $('stat').textContent=S.hi?`Your best ${num(S.hi)}. New questions every day.`:'Five questions. 30 seconds each. One life.';goal();
+ const d=(PRE?S.daily?.n!=null:S.daily?.key===dayKey()&&S.daily.n==null)?S.daily:null,f=d&&over(d);$('bDaily').textContent=f?PRE?'Play again':'See results':d?.legs.length?'Continue':PRE?'Practice':'Play today';
+ $('bDaily').className=f&&!PRE?'alt':'go';
+ $('stat').textContent=PRE?`Daily missions start soon. Practice as much as you like.${S.hi?` Your best ${num(S.hi)}.`:''}`:S.hi?`Your best ${num(S.hi)}. New questions every day.`:'Five questions. 30 seconds each. One life.';goal();
  bar();size();
 }
 /* the next aircraft to save for: the cheapest one not owned yet */
@@ -116580,7 +116585,9 @@ function goal(w='goal'){const id=ORDER.find(i=>!S.own.includes(i)),e=$(w);e.hidd
 $('goal').onclick=()=>$('bHan').click();$('goal2').onclick=()=>{jump=()=>{home();$('bHan').click()};$('deb').close()};
 /* take-off: menu slides off, throttle opens, then the first question drops in */
 function start(){if(G.boost>0)return;trail=[];G.fl=null;G.L=null;respawn();call();$('last').innerHTML='';$('home').classList.add('off');slide(1);bar();engine(1);fx.rush();setTimeout(barrier,420);G.boost=still?1:1500;G.go=setTimeout(()=>{$('homeCon').hidden=true;$('play').hidden=false;$('con').classList.add('mini');leg()},still?50:1250)}
-function daily(){audio();const k=dayKey();if(S.daily?.key!==k)S.daily={key:k,no:mission(),legs:[],v:S.on};if(TEST&&over(S.daily))S.daily={key:k,no:mission(),legs:[],v:S.on,t:Date.now()};/* one life; a mission begun under the old three keeps them */if(!S.daily.legs.length)S.daily.m=1;legs=dailyLegs(k+(S.daily.t||''));G.mode='daily';G.n=Math.min(4,S.daily.legs.length);if(over(S.daily)){G.n=S.daily.legs.length-1;bar();return debrief()}start()}
+/* before launch, and on the test links, missions are practice: play as many as you like, nothing goes on a board. The first real day starts with a clean score */
+const PRE=!!TEST||!LIVE||dayNo(dayKey())<0;if(PRE)SALT='practice-';else if(!S.live){S.live=1;S.hi=0;S.days=[]}
+function daily(){audio();const k=dayKey(),z={key:k,no:dayNo(k)+1,legs:[],v:S.on,m:1};if(PRE){if(S.daily?.n==null||over(S.daily)){S.pv=(S.pv??-1)+1;S.daily={...z,no:0,n:S.pv%300}}legs=newLegs(S.daily.n)}else{if(S.daily?.key!==k||S.daily.n!=null)S.daily=z;legs=dailyLegs(k)}G.mode='daily';G.n=Math.min(4,S.daily.legs.length);if(over(S.daily)){G.n=S.daily.legs.length-1;bar();return debrief()}start()}
 function leg(){
  const d=cur();G.hx=0;for(const f of foes)f.kill=0;G.fl=null;G.climb=0;G.wait=0;G.shut=0;G.ica=G.n===4?1:0;respawn();G.L=legs[G.n]();call();goLand(LANDS[(G.n+S.daily.no)%5]);goSky(G.ica?'noon':LEG[G.n%5]);scene();
  /* the clock is saved, so a reload cannot buy more time */
@@ -116640,12 +116647,14 @@ function launch(it){
  save();call();if(g==='TIMEOUT'){call('TIME IS UP','No answer given','#ffc83d','','t');fx.alarm()}$('bGo').disabled=true;cardOn(0);slide(1);bar();if(miss)$('score').textContent=num(total());engine(1);fx.rush();
 }
 const ends=()=>over(S.daily);
+/* says so when an answer that looks far off was in fact hard to beat */
+const near_=(L,v,F)=>{if(F.miss||F.g==='T0')return'';const n=closer(L,v);return n<9?n?` Only ${n} well known ${n===1?'answer was':'answers were'} closer.`:' Only a rarer answer was closer.':''};
 function land(){
  const F=G.fl,L=G.L,c=L.cat,g=GR[F.g],D=c.diff,v=F.v,b=best(L);
  if(F.miss)call(F.saved?'ESCAPED':J.glide&&J.dead===2?'DIVERTED':F.t<=0?'CRASHED':'SHOT DOWN',F.saved?`${livesOf(cur())} ${livesOf(cur())===1?'life':'lives'} left`:'No lives left',F.saved?'#fff':g.c);
  else{call(g.t,`+${num(F.pts)}`,g.c,RARE[F.rare],F.g==='T0'?'b1':F.g==='T1'?'b2':'');if(F.g==='T2'||F.g==='T3'||F.g==='T4')fx.good(4-F.g[1]);if(F.rare)setTimeout(()=>fx.niche(F.rare),F.g==='T0'?600:260)}
  const how=v===null?'Out of time':v>L.hi?`${D(v-L.hi)} too high`:v<L.lo?`${D(L.lo-v)} too low`:L.k==='under'?v===L.hi?'right on the limit':`${D(L.hi-v)} below the limit`:L.k==='over'?v===L.lo?'right on the limit':`${D(v-L.lo)} above the limit`:v===L.hi||v===L.lo?'right on the edge':`${D(Math.min(L.hi-v,v-L.lo))} from the edge`;
- $('last').innerHTML=(F.it?`<b>${esc(F.it[0])}, ${c.fmt(v)}</b>: `:'')+`<em style="--c:${g.c}">${esc(how)}</em>.${L.secret?` The range was ${c.fmt(L.lo)} to ${c.fmt(L.hi)}.`:''}${F.g==='T0'||!b?'':` Best: ${esc(b[0])}, ${c.fmt(b[1])}.`}`;
+ $('last').innerHTML=(F.it?`<b>${esc(F.it[0])}, ${c.fmt(v)}</b>: `:'')+`<em style="--c:${g.c}">${esc(how)}</em>.${near_(L,v,F)}${L.secret?` The range was ${c.fmt(L.lo)} to ${c.fmt(L.hi)}.`:''}${F.g==='T0'||!b?'':` Best: ${esc(b[0])}, ${c.fmt(b[1])}.`}`;
  if(ends()&&livesOf(cur())>0)finale();else reward();bar();if(!J.dead)engine(.25);G.shut=1;$('play').className='done';slide(0);G.wait=G.waitMax=ends()?livesOf(cur())>0&&!still?5200:3000:F.miss||still?3600:4700;$('bGo').disabled=false;$('bGo').innerHTML='<u></u>'+(ends()?'Results':'Next');for(const i of['ceil','floor'])$(i).classList.add('out');$('tape').classList.add('out');
 }
 function advance(){G.wait=0;if(ends())debrief();else{G.n++;leg()}}
@@ -116654,11 +116663,11 @@ let run=0;
 function debrief(){
  G.wait=0;const d=S.daily,B=bonus(d),s=d.legs.reduce((a,l)=>a+l.p,0)+B,V=CRAFT[d.v]||T(),won=livesOf(d)>0,ls=d.legs,me=++run,seen=G.fl?0:1;
  $('dT').textContent=won?'Mission complete':'Mission failed';$('dT').style.color=won?'':'var(--bad)';
- $('dC').textContent=`Mission ${d.no}. ${won?B?'No lives lost.':`${livesOf(d)} ${livesOf(d)===1?'life':'lives'} left.`:`Out of lives on question ${d.legs.length}.`}`;
+ $('dC').textContent=`${d.no?`Mission ${d.no}`:'Practice'}. ${won?B?'No lives lost.':`${livesOf(d)} ${livesOf(d)===1?'life':'lives'} left.`:`Out of lives on question ${d.legs.length}.`}`;
  $('legs').innerHTML=ls.map(l=>`<li class="w" style="--c:${GR[l.g].c}"><span>${esc(l.n)}<small>${esc(l.s)}${l.i?', double points':''} <em>${GR[l.g].n}</em></small></span><span class="num">${num(l.p)}</span></li>`).join('')+(B?'<li class="w"><span>No lives lost<small>Bonus</small></span><span class="num">500</span></li>':'');
  $('pay').innerHTML=`<span>${COIN} +${num(s)} LP</span><small>${num(S.cr)} LP saved</small>`;goal('goal2');
- $('share').textContent=`LOWPASS #${d.no} | ${num(s)} | ${V.share}\n${d.legs.map(l=>l.p?num(l.p):'X').join(' / ')}\n${won?`MISSION COMPLETE, ${livesOf(d)} ${livesOf(d)===1?'LIFE':'LIVES'} LEFT`:'MISSION FAILED'}`;
- $('bCopy').textContent='Share';$('bAgain').textContent='Plane shop';clock();if(!$('deb').open)$('deb').showModal();$('bCopy').focus({preventScroll:true});$('deb').scrollTop=0;
+ $('share').textContent=`LOWPASS ${d.no?'#'+d.no:'practice'} | ${num(s)} | ${V.share}\n${d.legs.map(l=>l.p?num(l.p):'X').join(' / ')}\n${won?`MISSION COMPLETE, ${livesOf(d)} ${livesOf(d)===1?'LIFE':'LIVES'} LEFT`:'MISSION FAILED'}`;
+ $('bCopy').textContent='Share';$('bAgain').textContent='Shop';clock();if(!$('deb').open)$('deb').showModal();$('bCopy').focus({preventScroll:true});$('deb').scrollTop=0;
  { const c=$('dV'),g=c.getContext('2d'),k=won?SKY.morn:SKY.dusk;g.putImageData(skyCells({...k,n:[.82,.4]},c.width,c.height),0,0);const z=sprite(d.v,.95,won?-.14:.1,1,0);g.drawImage(z,(c.width-z.width)/2|0,(c.height-z.height)/2|0) }
  const li=[...$('legs').children],all=()=>{li.forEach(e=>e.classList.remove('w'));$('dS').textContent=num(s)};
  board(s,d);if(seen||still){all();return}
@@ -116671,14 +116680,14 @@ let DB2=null,UID=null;
 const mine=()=>S.days.find(z=>z.d===S.daily.key)?.s??0;
 async function board(_,d){
  const el=$('board'),row=(r,n,p,me)=>`<li class="${me?'me':''}"><span>${r}</span><span>${esc(n)}</span><span class="num">${num(p)}</span></li>`,local=()=>{el.innerHTML=`<h3>Your days<span>Best ${num(S.hi)}</span></h3><ul>${S.days.slice(0,5).map(z=>{const[y,m,q]=z.d.split('-');return row('',z.d===d.key?'Today':new Date(y,m-1,q).toLocaleDateString('en',{day:'numeric',month:'short'}),z.s,z.d===d.key)}).join('')}</ul>`};
- if(!DB2||TEST){local();return}
+ if(PRE){el.innerHTML=`<h3>Practice<span>Best ${num(S.hi)}</span></h3>`;return}if(!DB2){local();return}
  try{if(d.posted!==(S.name||'Pilot')){await DB2.doc('scores/'+UID).set({day:d.key,pts:mine(),name:S.name||'Pilot',plane:d.v});d.posted=S.name||'Pilot';save()}
   const q=await DB2.collection('scores').where('day','==',d.key).limit(200).get(),r=q.docs.map(z=>({id:z.id,...z.data()})).filter(z=>Number.isFinite(z.pts)).sort((a,b)=>b.pts-a.pts),i=r.findIndex(z=>z.id===UID);
   el.innerHTML=`<h3>Today's leaderboard<span>Your best ${num(S.hi)}</span></h3><ul>${r.slice(0,8).map((z,k)=>row(k+1,String(z.name).slice(0,12),z.pts,z.id===UID)).join('')}${i>7?row(i+1,S.name||'Pilot',mine(),1):''}</ul><form id="nf"><input id="nm" maxlength="12" aria-label="Your callsign, shown on the leaderboard" placeholder="Your callsign" value="${esc(S.name||'')}" autocomplete="off"><button class="alt">Save name</button></form>`;
   $('nf').onsubmit=e=>{e.preventDefault();S.name=$('nm').value.trim().slice(0,12);save();board(0,d)};
  }catch{local()}
 }
-function clock(){const n=new Date(),m=new Date(n.getFullYear(),n.getMonth(),n.getDate()+1),t=Math.max(0,m-n)/6e4|0;$('next').textContent=`Next mission in ${t/60|0} h ${t%60} min.`}
+function clock(){const n=new Date(),m=new Date(n.getFullYear(),n.getMonth(),n.getDate()+1),t=Math.max(0,m-n)/6e4|0;$('next').textContent=PRE?'':`Next mission in ${t/60|0} h ${t%60} min.`}
 setInterval(()=>$('deb').open&&clock(),2e4);
 $('bCopy').onclick=async()=>{const t=$('share').textContent;let ok=0;try{await navigator.clipboard.writeText(t);ok=1}catch{const r=document.createRange();r.selectNodeContents($('share'));const s=getSelection();s.removeAllRanges();s.addRange(r);try{ok=document.execCommand('copy')}catch{}}$('bCopy').textContent=ok?'Copied':'Copy failed'};
 let jump=null;$('deb').onclose=()=>{run++;const j=jump;jump=null;j?j():home()};
