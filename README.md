@@ -1,32 +1,35 @@
 # LOWPASS
 
-A daily trivia game in pixel art. Each question sets a goal. Name the closest answer you know in 30 seconds, then watch your aircraft fly to it.
+A daily trivia game in pixel art. Each question sets a range or a limit. Name something as close to an edge as you can in 30 seconds, then watch your aircraft fly to it.
 
 Open `index.html` in a browser. Everything is in that one file: no build step, no external requests.
 
-## Modes
+## Daily mission
 
-- **Daily mission:** five questions, seeded from the local date, the same for everyone. The fifth pays double.
-- **Endless:** the accepted range tightens as you go.
-
-Both give you three lives. A wrong answer or running out of time costs one and your aircraft has to escape; losing the third ends the flight.
+Five questions, seeded from the local date, the same for everyone. The fifth pays double. You have three lives. A wrong answer or running out of time costs one and your aircraft has to escape; losing the third ends the flight.
 
 ## Questions
 
-Six kinds, each across films, countries, footballers, landmarks and history (history has no first-letter kind): between two numbers, exact target, highest without going over, lowest without falling short, match something else ("a movie from the year of this event"), and first letter.
+Twelve subjects: films, video games, TV shows, famous people, companies, historical events, footballers, landmarks, mountains, elements, and countries by population or by area. A day uses five different ones, and normally five different styles:
+
+- a plain range or limit
+- a decade or century
+- a first letter
+- a group, such as "a Spielberg movie" or "an African country"
+- a clue to work out, such as "between the founding of Instagram and Euphoria"
 
 ## Scoring
 
-| Result | Points |
+| Distance from an edge | Points |
 | --- | --- |
 | Best answer | 1,000 |
-| Second best | 800 |
+| So close | 800 |
 | Great | 600 |
 | Good | 400 |
-| In range | 200 |
+| Safe | 200 |
 | Out of range or out of time | 0 and a life |
 
-Films and goals step at 0, 1, 2 and 4 away from the goal, history at 0, 2, 5 and 12 years. Populations and heights, and any first-letter question, step by how the well-known answers rank. An unusual answer earns a Niche pick or Deep cut badge and its own sound.
+The steps are spread evenly inwards from each edge, so the middle of a range is worth least. The top step always reaches at least the best headline answer. An unusual answer earns a Niche pick or Deep cut badge and its own sound.
 
 Finishing a daily mission without losing a life adds 500. Points are also paid as LP, which buys aircraft.
 
@@ -42,9 +45,10 @@ The shared daily board needs the storage of the hosted Claude artifact. Opened a
 
 - Populations: World Bank, 2025 (Taiwan and Vatican City: Wikidata)
 - Films, structures and events: Wikidata, with headline entries checked against Wikipedia. Films count from their first release anywhere.
+- People, games, shows, companies, mountains, elements, country areas and groups: Wikidata, December 2026. The headline entries were picked from the best known and reviewed by hand; the longer lists are as Wikidata has them.
 - International goals: Wikipedia, December 2026 (Zico: RSSSF)
 
-The `DB` array holds the headline entries the questions are built from. The `more-*` lists widen which typed answers are accepted. Changing `DB` changes the daily missions, so avoid it mid-day.
+The `tags-*` lists hold the groups. The `DB` array holds the headline entries the questions are built from. The `more-*` lists widen which typed answers are accepted. Changing `DB` changes the daily missions, so avoid it mid-day.
 
 ## Font
 
