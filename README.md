@@ -6,7 +6,7 @@ Open `index.html` in a browser. Everything is in that one file: no build step, n
 
 ## Daily mission
 
-Five questions, seeded from the local date, the same for everyone. The fifth pays double. You have three lives. A wrong answer or running out of time costs one and your aircraft has to escape; losing the third ends the flight.
+Five questions, seeded from the local date, the same for everyone. The fifth pays double. You have three lives. A wrong answer or running out of time costs one and your aircraft has to escape; losing the last ends the flight. The first correct answer of a mission adds one extra life, once: a rival cuts in and is shot down.
 
 ## Questions
 
@@ -16,7 +16,10 @@ Nine subjects: films, video games, TV shows, famous people, companies, historica
 - a decade or century
 - a first letter
 - a group, such as "a Spielberg movie" or "an African country"
+- a pattern in the name, such as a one-word title or a number in the title (from 26 December 2026)
 - a clue to work out, such as "between the founding of Instagram and Euphoria"
+
+From 26 December 2026 there are fifteen subjects. Songs, albums, books, bands, movie lengths, TV episode counts and animal ages join; footballers step out. They are dealt like cards in three-day blocks, so each comes up once every three days and never two days running. Ranges are wider, every question has at least a few well known answers, and a question does not repeat within a 30-day run. Days before that date keep their original questions.
 
 ## Scoring
 
@@ -37,7 +40,7 @@ Finishing a daily mission without losing a life adds 500. Points are also paid a
 
 37, from the 1934 Martin B-10 to the F-47, priced from 800 LP to 100,000 LP for the SR-71. Locked ones show as silhouettes. They change looks, sounds and escapes only, never the odds. Threats follow the era: flak for the oldest, a boosted 1960s missile, a corkscrewing short-range one, then a fast pair. Airliners meet storms instead.
 
-While a question is up, the ground goes by at a pace set by the aircraft's real top speed. Fighters and gunships meet rivals, airliners and transports get an escort, and the SR-71, U-2 and X-15 are chased by a missile that cannot keep up. This is scenery and never touches the score or lives; it is off when the device asks for reduced motion.
+While a question is up, the ground goes by at a pace set by the aircraft's real top speed. Rivals shadow you and peel off, a tanker or escort may join, and the SR-71, U-2 and X-15 are chased by a missile that cannot keep up. After a correct answer a rival is shot down; aircraft without weapons are covered by a friendly fighter. The sky also has balloons, airships, rocket launches, storms, meteors and aurora. All of this is scenery apart from the one extra life, and it is off when the device asks for reduced motion.
 
 The F-47's real shape is not public, so its drawing is a guess.
 
@@ -50,6 +53,8 @@ The shared daily board needs the storage of the hosted Claude artifact. Opened a
 - Populations: World Bank, 2025 (Taiwan and Vatican City: Wikidata)
 - Films, structures and events: Wikidata, with headline entries checked against Wikipedia. Films count from their first release anywhere.
 - People, games, shows, companies and groups: Wikidata, December 2026. The headline entries were picked from the best known and reviewed by hand; the longer lists are as Wikidata has them.
+- Songs, albums, books, bands, running times and episode counts: Wikidata, with headline entries checked against Wikipedia, December 2026. Songs count from their release as Wikipedia dates it; books from first publication
+- Animal ages: AnAge build 15, Human Ageing Genomic Resources, CC BY 3.0. These are records, not averages
 - International goals: Wikipedia, December 2026 (Zico: RSSSF)
 
 The `tags-*` lists hold the groups. The `DB` array holds the headline entries the questions are built from. The `more-*` lists widen which typed answers are accepted. Changing `DB` changes the daily missions, so avoid it mid-day.
