@@ -6,7 +6,7 @@ Open `index.html` in a browser. Everything is in that one file: no build step, n
 
 ## Daily mission
 
-Five questions, seeded from the local date, the same for everyone. The fifth pays double. You have three lives. A wrong answer or running out of time costs one and your aircraft has to escape; losing the last ends the flight. The first correct answer of a mission adds one extra life, once: a rival cuts in and is shot down.
+Five questions, seeded from the local date, the same for everyone. The fifth pays double. You have one life. A wrong answer or running out of time costs a life, and losing the last ends the flight. The first correct answer of a mission adds one extra life, once: a rival cuts in and is shot down.
 
 ## Questions
 
