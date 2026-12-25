@@ -30,11 +30,12 @@ canvas{display:block;image-rendering:pixelated}
 .wall.out{transform:translateX(calc(-100% - 20px))}
 .wall small{align-self:stretch;display:grid;place-items:center;padding:0 10px;background:#fff;color:var(--card);font-size:21px}
 .wall .num{font-size:26px}.wall b{overflow:hidden;text-overflow:ellipsis;color:var(--dim);font-size:19px}
-#tape{position:absolute;z-index:2;right:10px;width:46px;overflow:hidden;display:flex;flex-direction:column;gap:2px;background:var(--card);border:2px solid var(--card);transition:transform .5s cubic-bezier(.2,.8,.3,1),top .45s,height .45s;pointer-events:none;line-height:1}
+#tape{position:absolute;z-index:2;right:env(safe-area-inset-right,0px);width:74px;display:flex;flex-direction:column;gap:3px;transition:transform .5s cubic-bezier(.2,.8,.3,1),top .45s,height .45s;pointer-events:none;line-height:1}
 #tape.out{transform:translateX(80px)}
-#tape span{display:grid;place-items:center;flex:1 1 0;min-height:0;overflow:hidden}
-.z1{background:#2b3558;color:#fff}.z2{background:#4b4f63;color:#fff}.z3{background:#836d3c;color:#fff}.z4{background:#c79b35;color:var(--card)}.z5{background:var(--acc);color:var(--card)}
-#tag{position:absolute;z-index:3;right:64px;top:0;padding:6px 11px;border-radius:8px;background:#fff;color:var(--card);font-size:25px;line-height:1;white-space:nowrap;pointer-events:none}
+#tape span{--w:36%;align-self:flex-end;width:var(--w);display:flex;align-items:center;justify-content:center;flex:1 1 0;min-height:0;overflow:hidden;background:var(--card);color:#fff;box-shadow:inset -4px 0 0 var(--e,#4a5784);padding-right:4px;transition:width .15s steps(3)}
+#tape .z5{--w:100%}#tape .z4{--w:88%;--e:#ffc83d}#tape .z3{--w:76%;--e:#ffc83d}#tape .z2{--w:66%}#tape .z1{--w:58%}#tape .z5{background:var(--acc);color:var(--card);--e:#fff1bf}
+#tape .on{width:100%;background:#fff;color:var(--card);--e:#ffc83d}#tape .z5.on{background:#fff1bf}
+#tag{position:absolute;z-index:3;right:calc(82px + env(safe-area-inset-right,0px));top:0;padding:6px 11px;border-radius:8px;background:#fff;color:var(--card);font-size:25px;line-height:1;white-space:nowrap;pointer-events:none}
 #lk{position:absolute;z-index:3;left:0;top:0;padding:5px 10px;background:#a8372f;color:#fff;font-size:22px;line-height:1;white-space:nowrap;pointer-events:none}#lk.h{background:#ff4a3c}#lk.ok{background:#fff;color:var(--card)}
 #call{position:absolute;z-index:2;left:0;right:0;display:grid;place-content:center;justify-items:center;text-align:center;pointer-events:none}
 #call b{font-size:clamp(56px,10vw,108px);line-height:.9;text-shadow:0 4px 0 var(--card);animation:pop .24s steps(4)}
@@ -42,14 +43,14 @@ canvas{display:block;image-rendering:pixelated}
 @keyframes pop{from{transform:scale(.4)}}
 #home{position:absolute;z-index:2;left:max(5vw,18px);right:18px;top:calc(66px + env(safe-area-inset-top,0px));pointer-events:none}
 #home h1{font-size:clamp(88px,15vw,190px);line-height:.8;text-shadow:0 5px 0 var(--card)}
-#home p{font-size:clamp(25px,2.200vw,30px);line-height:1.1;max-width:17em;margin-top:18px;text-shadow:0 2px 0 var(--card)}
+@media(max-width:359px){#home p{font-size:20px!important;margin-top:10px!important}}#home p{font-size:clamp(25px,2.200vw,30px);line-height:1.1;max-width:17em;margin-top:18px;text-shadow:0 2px 0 var(--card)}
 #con{position:absolute;z-index:4;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom,0px));max-width:680px;margin:auto;padding:14px;background:var(--card);border-radius:14px}
 .go,.alt{flex:none;font-size:27px;line-height:1;min-height:56px;padding:0 20px;white-space:nowrap;border-radius:10px;position:relative;overflow:hidden}
 .go{background:var(--acc);color:var(--card)}.alt{background:var(--in);color:#fff}
 @media(hover:hover){.go:hover{background:#ffd76e}.alt:hover{background:#323c60}}
 .go:active,.alt:active{transform:translateY(2px)}.go:disabled{background:var(--in);color:#fff;cursor:default}
 .row{display:flex;gap:10px}.row>*{flex:1 1 0}
-#key{display:flex;gap:3px;margin-bottom:12px;line-height:1;text-align:center;font-size:clamp(16px,4.800vw,23px)}#key span{flex:1;padding:8px 0 9px;display:grid;align-content:center;min-height:52px}#key small{font-size:17px}
+#key{display:flex;align-items:flex-end;gap:3px;margin-bottom:12px;line-height:1;text-align:center;font-size:clamp(17px,5vw,24px)}#key span{flex:1;height:var(--h);display:grid;place-content:center;background:var(--in);color:#fff;box-shadow:inset 0 4px 0 #4a5784;animation:lit 3.200s steps(1) infinite;animation-delay:calc(var(--d)*.13s)}#key .z1{--h:28px}#key .z2{--h:35px}#key .z3{--h:43px;box-shadow:inset 0 4px 0 var(--acc)}#key .z4{--h:52px;box-shadow:inset 0 4px 0 var(--acc)}#key .z5{--h:66px;flex:1.250;background:var(--acc);color:var(--card);box-shadow:inset 0 4px 0 #fff1bf;animation-name:lit5}#key small{font-size:17px}@keyframes lit{0%{background:#4a5784}6%{background:var(--in)}}@keyframes lit5{0%{background:#fff1bf}12%{background:var(--acc)}}
 #stat:empty{display:none}#stat{margin-top:11px;color:var(--dim);font-size:20px}
 #last{display:none;font-size:21px;line-height:1.2;margin:2px 4px 10px;color:var(--dim);text-wrap:pretty}.done #last{display:block}#last b{color:#fff}#last em{font-style:normal;color:var(--c)}
 #f{display:flex;gap:8px;align-items:center}.done #clk,.done #q{display:none}.done #bGo{flex:1}
@@ -91,7 +92,7 @@ dialog::backdrop{background:#0a0d1acc}
 #src{color:var(--dim);font-size:18px;margin-top:16px}
 
 /* chunky pixel controls: stepped corners, lit top edge, dark lower lip that disappears when pressed */
-.go,.alt,#hX,#tabs button,header>:not(.sp),#con,#card,#hw,.tile,#key,#nf .alt{--s:3px;border-radius:0;clip-path:polygon(0 calc(var(--s)*2),var(--s) calc(var(--s)*2),var(--s) var(--s),calc(var(--s)*2) var(--s),calc(var(--s)*2) 0,calc(100% - var(--s)*2) 0,calc(100% - var(--s)*2) var(--s),calc(100% - var(--s)) var(--s),calc(100% - var(--s)) calc(var(--s)*2),100% calc(var(--s)*2),100% calc(100% - var(--s)*2),calc(100% - var(--s)) calc(100% - var(--s)*2),calc(100% - var(--s)) calc(100% - var(--s)),calc(100% - var(--s)*2) calc(100% - var(--s)),calc(100% - var(--s)*2) 100%,calc(var(--s)*2) 100%,calc(var(--s)*2) calc(100% - var(--s)),var(--s) calc(100% - var(--s)),var(--s) calc(100% - var(--s)*2),0 calc(100% - var(--s)*2))}
+.go,.alt,#hX,#tabs button,header>:not(.sp),#con,#card,#hw,.tile,#nf .alt{--s:3px;border-radius:0;clip-path:polygon(0 calc(var(--s)*2),var(--s) calc(var(--s)*2),var(--s) var(--s),calc(var(--s)*2) var(--s),calc(var(--s)*2) 0,calc(100% - var(--s)*2) 0,calc(100% - var(--s)*2) var(--s),calc(100% - var(--s)) var(--s),calc(100% - var(--s)) calc(var(--s)*2),100% calc(var(--s)*2),100% calc(100% - var(--s)*2),calc(100% - var(--s)) calc(100% - var(--s)*2),calc(100% - var(--s)) calc(100% - var(--s)),calc(100% - var(--s)*2) calc(100% - var(--s)),calc(100% - var(--s)*2) 100%,calc(var(--s)*2) 100%,calc(var(--s)*2) calc(100% - var(--s)),var(--s) calc(100% - var(--s)),var(--s) calc(100% - var(--s)*2),0 calc(100% - var(--s)*2))}
 #con,#card,#hw{--s:4px}
 .go,.alt,#hX,#tabs button,#nf .alt{box-shadow:inset 0 3px 0 var(--hi,#4a567f),inset 0 -6px 0 var(--lo,#151a2e);padding-bottom:6px}
 .go,#tabs [aria-pressed=true]{--hi:#ffe9a8;--lo:#c98516}#buy:disabled{--hi:#4a567f;--lo:#151a2e}
@@ -136,7 +137,7 @@ header button{box-shadow:inset 0 2px 0 #3a456c,inset 0 -4px 0 #0c0f1d}
  <div id="card" class="up"><h2 id="prompt"></h2><p id="hint"></p></div>
  <section id="con">
   <div id="homeCon">
-   <div id="key" role="img" aria-label="Points: 1,000 at the min or max edge, then 800, 600, 400 and 200 towards the middle"><span class="z5">1000<small>Min</small></span><span class="z4">800</span><span class="z3">600</span><span class="z2">400</span><span class="z1">200</span><span class="z2">400</span><span class="z3">600</span><span class="z4">800</span><span class="z5">1000<small>Max</small></span></div>
+   <div id="key" role="img" aria-label="Points: 1,000 at the min or max edge, then 800, 600, 400 and 200 towards the middle"><span class="z5" style="--d:4">1000<small>Min</small></span><span class="z4" style="--d:3">800</span><span class="z3" style="--d:2">600</span><span class="z2" style="--d:1">400</span><span class="z1" style="--d:0">200</span><span class="z2" style="--d:1">400</span><span class="z3" style="--d:2">600</span><span class="z4" style="--d:3">800</span><span class="z5" style="--d:4">1000<small>Max</small></span></div>
    <div class="row"><button id="bDaily" class="go"></button><button id="bH2" class="alt">Hangar</button></div>
    <button id="goal"></button><p id="stat"></p>
   </div>
@@ -78759,7 +78760,7 @@ function size(){
  const top=document.querySelector('header').offsetHeight+($('steps').hidden?0:30);$('card').style.top=top+8+'px';HT=top+(G.card?$('card').offsetHeight+10:0);HB=G.gone?H-14:$('con').offsetTop;if(HB-HT<90)HB=HT+90;const A=HB-HT,w=Math.ceil(W/PX),h=Math.ceil(H/PX);
  if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h;cv.style.width=w*PX+'px';cv.style.height=h*PX+'px';skyC=null}x.setTransform(1/PX,0,0,1/PX,0,0);x.imageSmoothingEnabled=false;
  cyT=sn(HT+(G.L&&!isFinite(G.L.hi)?22:Math.max(A<200?30:48,A*.15)));fyT=sn(HT+A*(G.mode==='home'?.8:A<330?.72:.8));if(first){cy=cyT;fy=fyT;J.y=HT+A*.7}$('call').style.top=HT+'px';$('call').style.height=A+'px';
- $('ceil').style.top=cyT-42+'px';$('floor').style.top=Math.min(HB-40,fyT+7)+'px';$('tape').style.top=cyT+5+'px';$('tape').style.height=fyT-cyT-8+'px';{const f=(fyT-cyT)/($('tape').children.length>5?10:5)*.86;$('tape').style.fontSize=Math.min(21,f)+'px';$('tape').style.visibility=f<11?'hidden':''}
+ $('ceil').style.top=cyT-42+'px';$('floor').style.top=Math.min(HB-40,fyT+7)+'px';$('tape').style.top=cyT+5+'px';$('tape').style.height=fyT-cyT-8+'px';{const f=(fyT-cyT)/($('tape').children.length>5?10:5)*.86;$('tape').style.fontSize=Math.min(24,f)+'px';$('tape').style.visibility=f<11?'hidden':''}
  stars=Array.from({length:Math.min(150,W*H/5000|0)},(_,i)=>[hs(i,1)*W,hs(i,2)*H*.9,hs(i,3)>.85?2:1,hs(i,4)*6]);
  if(!clouds.length)clouds=Array.from({length:9},(_,i)=>cloud(Math.random()*1.300,i));
  if(now)draw(0);
@@ -78917,7 +78918,8 @@ function drawFx(dt){for(const f of fires){f.t+=dt/1000;if(dt&&f.t<5&&Math.random
  if(flash>0){x.globalAlpha=Math.min(.75,flash);x.fillStyle='#fff8d8';x.fillRect(0,0,W,H);x.globalAlpha=1;flash-=dt/110}}
 const ease=t=>t<0?0:t>1?1:t<.5?4*t*t*t:1-(-2*t+2)**3/2;
 const jetS=()=>(W<700?.9:Math.max(1.320,Math.min(2.100,W/620)))*(HB-HT<330?.62:1)*(1+((T().z||1)-1)*(W<560?.4:.9));
-function move(dt){
+function litStep(){const c=$('tape').children,F=G.fl,n=c.length>5?10:5,f=(J.y-cy)/(fy-cy);let i=-1;if(F&&!F.done&&!G.shut&&f>=0&&f<1){i=Math.floor(f*n);if(n>5&&i>4)i--}if(i!==litN){c[litN]?.classList.remove('on');c[i]?.classList.add('on');litN=i}}let litN=-1;
+function move(dt){litStep();
  const k=1-Math.exp(-dt/480),F=G.fl,nar=W<560,home=G.mode==='home',base=Math.max(150,W*.2),mv=T().mv||1,tt=now/1000;
  hm+=((home?1:0)-hm)*k;cy+=(cyT-cy)*k;fy+=(fyT-fy)*k;const go=G.L&&!G.shut?1:0;gate+=(go>gate?1:-1)*Math.min(dt/650,Math.abs(go-gate));
  const gust=.82+.4*vn(tt*.23,95),want=G.boost>0?base*6:F&&!F.done&&!J.dead?base*(F.miss?1.900:2.600)*(F.boost||1):(home?base*1.250:base)*gust;if(G.boost>0)G.boost-=dt;vel+=(want-vel)*(1-Math.exp(-dt/(G.boost>0?520:320)));if(still)vel*=.6;cam+=vel*dt/1000;
@@ -79085,7 +79087,7 @@ function leg(){
 const lab=(L,v)=>L.secret?'?':L.cat.fmt(v);
 function setLeg(){
  const L=G.L,w=(id,l,v)=>{const e=$(id),o=Number.isFinite(v);e.classList.toggle('out',!o);if(o)e.innerHTML=`<small>${l}</small><span class="num">${lab(L,v)}</span>`};w('ceil','MAX',L.hi);w('floor','MIN',L.lo);
- const up=[...PTS].reverse(),m=G.ica?2:1,B=L.k==='under'?PTS:L.k==='over'?up:[...PTS,...up.slice(1)];$('tape').innerHTML=B.map((p,i)=>`<span class="z${p/200}"${B.length>5&&i===4?' style="flex-grow:2"':''}>${p*m}</span>`).join('');$('tape').classList.remove('out');
+ const up=[...PTS].reverse(),m=G.ica?2:1,B=L.k==='under'?PTS:L.k==='over'?up:[...PTS,...up.slice(1)];$('tape').innerHTML=B.map((p,i)=>`<span class="z${p/200}"${B.length>5&&i===4?' style="flex-grow:2"':''}>${p*m}</span>`).join('');litN=-1;$('tape').classList.remove('out');
  $('prompt').innerHTML=esc(L.q).replace(/\[(.*?)\]/g,'<i>$1</i>');$('hint').textContent=(G.ica?'Final question, double points. ':'')+L.h;
  $('play').className='';const q=$('q');q.disabled=false;q.value='';q.placeholder=L.cat.ph;say('');$('bGo').disabled=false;$('bGo').textContent='Launch';
 }
